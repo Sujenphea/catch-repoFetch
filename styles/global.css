@@ -13,8 +13,11 @@
   --breakpoint-2xl: 1280px;
   --breakpoint-3xl: 1536px;
 
-  --color-bgColor: #ffffff;
-  --color-contentColor: #000000;
+  --color-bgColor: #0d1117;
+  --color-contentColor: #f0f6fc;
+  --color-borderColor: #3d444d;
+  --color-accentColor: #4493f8;
+  --color-mutedColor: #9198a1;
 }
 /* -------------------------------------------------------------------------- */
 /*                                    main                                    */
@@ -30,4 +33,15 @@ body,
 
 button {
   cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: rect(0 0 0 0);
+  overflow-wrap: normal;
+  border: 0;
 }
