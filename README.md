@@ -1,6 +1,14 @@
-# catch-jamstack
+# GitHub Repositories Browser
 
-A Next.js project with TypeScript, Tailwind CSS, and comprehensive testing.
+A Next.js app that displays GitHub organization repositories with pagination, built with accessibility in mind.
+
+## Features
+
+- Fetches repositories from GitHub API (`/orgs/github/repos`)
+- Client-side pagination with SWR
+- Loading skeleton states
+- Error handling with retry
+- Accessible (WCAG compliant)
 
 ## Getting Started
 
@@ -8,11 +16,21 @@ A Next.js project with TypeScript, Tailwind CSS, and comprehensive testing.
 # Install dependencies
 npm install
 
+# (Optional) Add GitHub token for higher rate limits
+cp .env.example .env.local
+# Edit .env.local with your token
+
 # Run development server
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Environment Variables
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `GITHUB_TOKEN` | No | GitHub personal access token (increases rate limit) |
 
 ## Scripts
 
@@ -31,8 +49,9 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Tech Stack
 
-- **Framework**: Next.js 16
+- **Framework**: Next.js 15 (Pages Router)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS 4
+- **Data Fetching**: SWR
 - **Testing**: Vitest + Playwright
 - **Linting**: ESLint 9 + Prettier
