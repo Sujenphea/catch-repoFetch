@@ -1,7 +1,16 @@
-import { RepositoryItem } from "../src/components/RepositoryItem"
-import TEST_DATA from "../src/data/testData.json"
+import dynamic from "next/dynamic"
 import { cn } from "../src/utils/utils"
+import { RepositoryListSkeleton } from "../src/components/RepositoryListSkeleton"
 
+// Dynamic import with SSR disabled for Suspense compatibility
+const RepositoryListWithSuspense = dynamic(() => import("../src/components/RepositoryListWithSuspense"), {
+  ssr: false,
+  loading: () => <RepositoryListSkeleton />,
+})
+
+/* -------------------------------------------------------------------------- */
+/*                                    main                                    */
+/* -------------------------------------------------------------------------- */
 export default function Home() {
   return (
     <main className="page">
@@ -30,14 +39,7 @@ export default function Home() {
 
         {/* content */}
         <div>
-          <span className="sr-only">Showing {TEST_DATA.length} repositories</span>
-
-          {/* list */}
-          <ul className={cn("mb-10", "border-borderColor rounded-md border")}>
-            {TEST_DATA.map((repo, i) => (
-              <RepositoryItem key={i} repo={repo} index={i} />
-            ))}
-          </ul>
+          <RepositoryListWithSuspense />
 
           {/* pagination */}
           <nav aria-label="Pagination" className="flex items-stretch gap-6">
