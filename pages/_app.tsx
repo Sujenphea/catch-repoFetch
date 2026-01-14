@@ -10,7 +10,7 @@ export default function App(props: AppProps) {
   return (
     <>
       <Head>
-        <title>Template</title>
+        <title>GitHub Repositories</title>
       </Head>
 
       <props.Component {...props.pageProps} />

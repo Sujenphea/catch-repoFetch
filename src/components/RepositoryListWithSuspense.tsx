@@ -25,7 +25,12 @@ function RepositoryList({ page }: { page: number }) {
 
   /* ---------------------------------- main ---------------------------------- */
   if (isLoading) {
-    return <RepositoryListSkeleton />
+    return (
+      <>
+        <span className="sr-only" role="status">Loading repositories...</span>
+        <RepositoryListSkeleton />
+      </>
+    )
   }
 
   if (error) {
@@ -64,6 +69,7 @@ function RepositoryList({ page }: { page: number }) {
 function Pagination({ page, onPageChange }: { page: number; onPageChange: (page: number) => void }) {
   return (
     <nav aria-label="Pagination" className="flex items-stretch gap-6">
+      <span className="sr-only">Current page: {page}</span>
       <button
         aria-label="Go to previous page"
         disabled={page === 1}
@@ -105,7 +111,9 @@ export default function RepositoryListWithSuspense() {
 
   return (
     <>
-      <RepositoryList page={page} />
+      <div aria-live="polite" aria-atomic="true">
+        <RepositoryList page={page} />
+      </div>
       <Pagination page={page} onPageChange={setPage} />
     </>
   )

@@ -34,7 +34,7 @@ export const RepositoryItem = (props: { repo: Repository; index: number }) => {
         </div>
 
         {/* right: graph placeholder */}
-        <div className={cn("h-auto w-[150px]", "bg-mutedColor")} aria-hidden="true"></div>
+        <div className={cn("shrink-0", "h-auto w-[150px]", "bg-mutedColor")} aria-hidden="true"></div>
       </div>
 
       {/* metadata */}

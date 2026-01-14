@@ -35,6 +35,17 @@ button {
   cursor: pointer;
 }
 
+/* Focus styles for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--color-accentColor);
+  outline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  border-radius: 4px;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
