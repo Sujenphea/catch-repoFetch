@@ -18,7 +18,7 @@ export default function Home() {
       <div className={cn("mt-20 px-4 pb-20", "mx-auto max-w-[1280px]")}>
         {/* header */}
         <div className="mb-6">
-          <h3>
+          <h1 className="text-base font-normal">
             <svg
               aria-hidden="true"
               height="16"
@@ -34,7 +34,7 @@ export default function Home() {
               ></path>
             </svg>
             <span> Repositories </span>
-          </h3>
+          </h1>
         </div>
 
         {/* content */}
