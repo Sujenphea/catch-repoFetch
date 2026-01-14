@@ -1,4 +1,5 @@
-import { cn } from "../src/utils/utils"
+import { cn, formatRelativeTime } from "../src/utils/utils"
+import TEST_DATA from "../src/data/testData.json"
 
 export default function Home() {
   return (
@@ -28,72 +29,79 @@ export default function Home() {
 
         {/* content */}
         <div>
-          <span className="sr-only">Showing 10 of 530 repositories</span>
+          <span className="sr-only">Showing {TEST_DATA.length} repositories</span>
 
           {/* list */}
           <ul className={cn("mb-10", "border-borderColor rounded-md border")}>
-            {Array(10)
-              .fill(0)
-              .map((_, i) => (
-                <li key={i} className={cn("p-4", i !== 0 && "border-borderColor border-t")}>
-                  {/* content */}
-                  <div className="flex flex-col lg:flex-row lg:items-stretch lg:justify-between">
-                    {/* left: content */}
-                    <div className="mb-3">
+            {TEST_DATA.map((repo, i) => (
+              <li key={repo.id} className={cn("p-4", i !== 0 && "border-borderColor border-t")}>
+                {/* content */}
+                <div className="flex flex-col lg:flex-row lg:items-stretch lg:justify-between">
+                  {/* left: content */}
+                  <div className="mb-3">
+                    {/* title */}
+                    <div className={cn("mb-1", "flex items-center gap-2")}>
                       {/* title */}
-                      <div className={cn("mb-1", "flex items-center gap-2")}>
-                        {/* title */}
-                        <a href="/test" className={cn("text-accentColor font-semibold")}>
-                          Test-name
-                        </a>
+                      <a href={repo.html_url} className={cn("text-accentColor font-semibold")}>
+                        {repo.name}
+                      </a>
 
-                        {/* repo type */}
-                        <span
-                          className={cn(
-                            "px-[6px]",
-                            "text-mutedColor text-sm font-medium",
-                            "border-borderColor rounded-full border"
-                          )}
-                        >
-                          Public
-                        </span>
-                      </div>
-
-                      {/* description */}
-                      <p className={cn("text-mutedColor text-sm")}>
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec lobortis iaculis quam, sed
-                        volutpat sapien molestie ut. Aenean velit magna, malesuada vel neque malesuada, facilisis
-                        consequat nisl.
-                      </p>
+                      {/* repo type */}
+                      <span
+                        className={cn(
+                          "px-[6px]",
+                          "text-mutedColor text-sm font-medium",
+                          "border-borderColor rounded-full border"
+                        )}
+                      >
+                        {repo.visibility.charAt(0).toUpperCase() + repo.visibility.slice(1)}
+                      </span>
                     </div>
 
-                    {/* right: graph placeholder */}
-                    <div className={cn("h-auto w-[150px]", "bg-mutedColor")} aria-hidden="true"></div>
+                    {/* description */}
+                    {repo.description && <p className={cn("text-mutedColor text-sm")}>{repo.description}</p>}
                   </div>
 
-                  {/* metadata */}
-                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-                    {/* stars */}
-                    <a href="/test" aria-label="2102 stars" className="text-mutedColor text-xs whitespace-nowrap">
-                      <svg
-                        aria-hidden="true"
-                        height="16"
-                        viewBox="0 0 16 16"
-                        version="1.1"
-                        width="16"
-                        data-view-component="true"
-                        className="mr-1 inline-block"
-                      >
-                        <path
-                          d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z"
-                          fill="currentColor"
-                        ></path>
-                      </svg>
-                      <span>2,102</span>
-                    </a>
+                  {/* right: graph placeholder */}
+                  <div className={cn("h-auto w-[150px]", "bg-mutedColor")} aria-hidden="true"></div>
+                </div>
 
-                    {/* license */}
-                    <a href="/test" aria-label="2102 license" className="text-mutedColor text-xs whitespace-nowrap">
+                {/* metadata */}
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                  {/* language */}
+                  {repo.language && (
+                    <span className="text-mutedColor text-xs whitespace-nowrap">
+                      <span className="mr-1 inline-block h-3 w-3 rounded-full bg-current"></span>
+                      <span>{repo.language}</span>
+                    </span>
+                  )}
+
+                  {/* stars */}
+                  <a
+                    href={`${repo.html_url}/stargazers`}
+                    aria-label={`${repo.stargazers_count.toLocaleString()} stars`}
+                    className="text-mutedColor text-xs whitespace-nowrap"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      version="1.1"
+                      width="16"
+                      data-view-component="true"
+                      className="mr-1 inline-block"
+                    >
+                      <path
+                        d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z"
+                        fill="currentColor"
+                      ></path>
+                    </svg>
+                    <span>{repo.stargazers_count.toLocaleString()}</span>
+                  </a>
+
+                  {/* license */}
+                  {repo.license && (
+                    <span aria-label={repo.license.name} className="text-mutedColor text-xs whitespace-nowrap">
                       <svg
                         aria-hidden="true"
                         height="16"
@@ -108,74 +116,64 @@ export default function Home() {
                           fill="currentColor"
                         ></path>
                       </svg>
-                      <span>2,102</span>
-                    </a>
+                      <span>{repo.license.name}</span>
+                    </span>
+                  )}
 
-                    {/* forks */}
-                    <a href="/test" aria-label="2102 forks" className="text-mutedColor text-xs whitespace-nowrap">
-                      <svg
-                        aria-hidden="true"
-                        height="16"
-                        viewBox="0 0 16 16"
-                        version="1.1"
-                        width="16"
-                        data-view-component="true"
-                        className={cn("mr-1 inline-block")}
-                      >
-                        <path
-                          d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"
-                          fill="currentColor"
-                        ></path>
-                      </svg>
-                      <span>2,102</span>
-                    </a>
+                  {/* forks */}
+                  <a
+                    href={`${repo.html_url}/forks`}
+                    aria-label={`${repo.forks_count.toLocaleString()} forks`}
+                    className="text-mutedColor text-xs whitespace-nowrap"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      version="1.1"
+                      width="16"
+                      data-view-component="true"
+                      className={cn("mr-1 inline-block")}
+                    >
+                      <path
+                        d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"
+                        fill="currentColor"
+                      ></path>
+                    </svg>
+                    <span>{repo.forks_count.toLocaleString()}</span>
+                  </a>
 
-                    {/* issues */}
-                    <a href="/test" aria-label="2102 issues" className="text-mutedColor text-xs whitespace-nowrap">
-                      <svg
-                        aria-hidden="true"
-                        height="16"
-                        viewBox="0 0 16 16"
-                        version="1.1"
-                        width="16"
-                        data-view-component="true"
-                        className={cn("mr-1 inline-block")}
-                      >
-                        <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" fill="currentColor"></path>
-                        <path
-                          d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"
-                          fill="currentColor"
-                        ></path>
-                      </svg>
-                      <span>2,102</span>
-                    </a>
+                  {/* issues */}
+                  <a
+                    href={`${repo.html_url}/issues`}
+                    aria-label={`${repo.open_issues_count.toLocaleString()} open issues`}
+                    className="text-mutedColor text-xs whitespace-nowrap"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      version="1.1"
+                      width="16"
+                      data-view-component="true"
+                      className={cn("mr-1 inline-block")}
+                    >
+                      <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" fill="currentColor"></path>
+                      <path
+                        d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"
+                        fill="currentColor"
+                      ></path>
+                    </svg>
+                    <span>{repo.open_issues_count.toLocaleString()}</span>
+                  </a>
 
-                    {/* pulls */}
-                    <a href="/test" aria-label="2102 pulls" className="text-mutedColor text-xs whitespace-nowrap">
-                      <svg
-                        aria-hidden="true"
-                        height="16"
-                        viewBox="0 0 16 16"
-                        version="1.1"
-                        width="16"
-                        data-view-component="true"
-                        className={cn("mr-1 inline-block")}
-                      >
-                        <path
-                          d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z"
-                          fill="currentColor"
-                        ></path>
-                      </svg>
-                      <span>2,102</span>
-                    </a>
-
-                    {/* updated */}
-                    <a href="/test" aria-label="updated 2102 ago" className="text-mutedColor text-xs whitespace-nowrap">
-                      <span>2,102</span>
-                    </a>
-                  </div>
-                </li>
-              ))}
+                  {/* updated */}
+                  <span className="text-mutedColor text-xs whitespace-nowrap">
+                    Updated {formatRelativeTime(repo.updated_at)}
+                  </span>
+                </div>
+              </li>
+            ))}
           </ul>
 
           {/* pagination */}
