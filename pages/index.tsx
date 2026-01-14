@@ -38,38 +38,7 @@ export default function Home() {
         </div>
 
         {/* content */}
-        <div>
-          <RepositoryListWithSuspense />
-
-          {/* pagination */}
-          <nav aria-label="Pagination" className="flex items-stretch gap-6">
-            <button
-              aria-label="Go to previous page"
-              className={cn(
-                "px-12 py-3",
-                "text-mutedColor text-sm font-medium",
-                "border-borderColor rounded-md border",
-                "hover:bg-mutedColor hover:text-bgColor",
-                "transition-colors duration-300 ease-in-out"
-              )}
-            >
-              Prev
-            </button>
-
-            <button
-              aria-label="Go to next page"
-              className={cn(
-                "px-12 py-3",
-                "text-mutedColor text-sm font-medium",
-                "border-borderColor rounded-md border",
-                "hover:bg-mutedColor hover:text-bgColor",
-                "transition-colors duration-300 ease-in-out"
-              )}
-            >
-              Next
-            </button>
-          </nav>
-        </div>
+        <RepositoryListWithSuspense />
       </div>
     </main>
   )

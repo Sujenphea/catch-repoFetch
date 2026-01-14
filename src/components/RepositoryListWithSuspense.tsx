@@ -1,4 +1,4 @@
-import { Suspense } from "react"
+import { Suspense, useState } from "react"
 import useSWR from "swr"
 import { Repository } from "../types/repository"
 import { cn } from "../utils/utils"
@@ -10,8 +10,8 @@ const fetcher = (url: string) => fetch(url).then((res) => res.json())
 /* -------------------------------------------------------------------------- */
 /*                                 components                                 */
 /* -------------------------------------------------------------------------- */
-function RepositoryList() {
-  const { data: repositories } = useSWR<Repository[]>("/api/repositories", fetcher, {
+function RepositoryList({ page }: { page: number }) {
+  const { data: repositories } = useSWR<Repository[]>(`/api/repositories?page=${page}`, fetcher, {
     suspense: true,
   })
 
@@ -28,13 +28,55 @@ function RepositoryList() {
   )
 }
 
+function Pagination({ page, onPageChange }: { page: number; onPageChange: (page: number) => void }) {
+  return (
+    <nav aria-label="Pagination" className="flex items-stretch gap-6">
+      <button
+        aria-label="Go to previous page"
+        disabled={page === 1}
+        onClick={() => onPageChange(page - 1)}
+        className={cn(
+          "px-12 py-3",
+          "text-mutedColor text-sm font-medium",
+          "border-borderColor rounded-md border",
+          "hover:bg-mutedColor hover:text-bgColor",
+          "transition-colors duration-300 ease-in-out",
+          "disabled:cursor-not-allowed disabled:opacity-50"
+        )}
+      >
+        Prev
+      </button>
+
+      <button
+        aria-label="Go to next page"
+        onClick={() => onPageChange(page + 1)}
+        className={cn(
+          "px-12 py-3",
+          "text-mutedColor text-sm font-medium",
+          "border-borderColor rounded-md border",
+          "hover:bg-mutedColor hover:text-bgColor",
+          "transition-colors duration-300 ease-in-out"
+        )}
+      >
+        Next
+      </button>
+    </nav>
+  )
+}
+
 /* -------------------------------------------------------------------------- */
 /*                                    main                                    */
 /* -------------------------------------------------------------------------- */
 export default function RepositoryListWithSuspense() {
+  const [page, setPage] = useState(1)
+
   return (
-    <Suspense fallback={<RepositoryListSkeleton />}>
-      <RepositoryList />
-    </Suspense>
+    <>
+      <Suspense fallback={<RepositoryListSkeleton />}>
+        <RepositoryList page={page} />
+      </Suspense>
+
+      <Pagination page={page} onPageChange={setPage} />
+    </>
   )
 }
