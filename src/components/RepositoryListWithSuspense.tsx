@@ -26,10 +26,10 @@ function RepositoryList({ page }: { page: number }) {
   /* ---------------------------------- main ---------------------------------- */
   if (isLoading) {
     return (
-      <>
+      <div aria-busy="true">
         <span className="sr-only" role="status">Loading repositories...</span>
         <RepositoryListSkeleton />
-      </>
+      </div>
     )
   }
 
@@ -53,12 +53,20 @@ function RepositoryList({ page }: { page: number }) {
     )
   }
 
+  if (!repositories || repositories.length === 0) {
+    return (
+      <div className={cn("mb-10 p-6", "border-borderColor rounded-md border", "text-center")}>
+        <p className="text-mutedColor">No repositories found.</p>
+      </div>
+    )
+  }
+
   return (
     <>
-      <span className="sr-only">Showing {repositories?.length ?? 0} repositories</span>
+      <span className="sr-only">Showing {repositories.length} repositories</span>
 
       <ul className={cn("mb-10", "border-borderColor rounded-md border")}>
-        {repositories?.map((repo, i) => (
+        {repositories.map((repo, i) => (
           <RepositoryItem key={repo.id} repo={repo} index={i} />
         ))}
       </ul>
@@ -68,7 +76,7 @@ function RepositoryList({ page }: { page: number }) {
 
 function Pagination({ page, onPageChange }: { page: number; onPageChange: (page: number) => void }) {
   return (
-    <nav aria-label="Pagination" className="flex items-stretch gap-6">
+    <nav aria-label="Repository list pagination" className="flex items-stretch gap-6">
       <span className="sr-only">Current page: {page}</span>
       <button
         aria-label="Go to previous page"
